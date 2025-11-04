@@ -48,6 +48,7 @@ export default class ServiceDepartamentos {
     return new Promise(function (resolve) {
       let request = "api/departamentos/" + idDepartamento;
       let url = Global.apiDepartamentos + request;
+      console.log(url);
       axios.delete(url).then((response) => {
         console.log("Departamento Eliminado");
         resolve(response);

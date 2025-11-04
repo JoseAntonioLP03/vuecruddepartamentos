@@ -32,7 +32,7 @@
                 </router-link>
             </td>
             <td>
-                <button @click="eliminarDepartamento()" :v-model="numeroDepartamento" class="btn-eliminar">
+                <button @click="eliminarDepartamento(dept.numero)" class="btn-eliminar">
                     Eliminar
                 </button>
             </td>
@@ -56,7 +56,6 @@ export default {
         return{
             departamentos:[],
             status:false,
-            numeroDepartamento:0,
             mensaje:""
         }
     },
@@ -67,11 +66,11 @@ export default {
         })
     },
     methods:{
-      eliminarDepartamento() {
-        service.eliminarDepartamento(this.numeroDepartamento).then(() =>{
+      eliminarDepartamento(numero) {
+        service.eliminarDepartamento(numero).then(() =>{
           this.mensaje = "❌ Departamento eliminado correctamente ";
           setTimeout(()=>{
-              this.$router.push("/departamentos")
+              this.$router.push("/")
           },2000)
         })
     }
